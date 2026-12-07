@@ -1,13 +1,13 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: gameapp-mysql
+    container_name: gameauth_v2-mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root123
-      MYSQL_DATABASE: gameapp
-      MYSQL_USER: gameapp_user
-      MYSQL_PASSWORD: gameapp_pass
+      MYSQL_DATABASE: gameauth_v2
+      MYSQL_USER: gameauth_v2_user
+      MYSQL_PASSWORD: gameauth_v2_pass
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci

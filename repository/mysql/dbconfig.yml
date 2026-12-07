@@ -1,5 +1,5 @@
 production:
   dialect: mysql
-  datasource: gameapp_user:gameapp_pass@tcp(localhost:3306)/gameapp?parseTime=true
+  datasource: gameauth_v2_user:gameauth_v2_pass@tcp(localhost:3306)/gameauth_v2?parseTime=true
   dir: repository/mysql/migrations
   table: gorp_migrations

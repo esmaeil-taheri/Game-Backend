@@ -5,4 +5,4 @@ auth:
 mysql:
   port: 3308
   host: localhost
-  db_name: gameapp_db
+  db_name: gameauth_v2_db

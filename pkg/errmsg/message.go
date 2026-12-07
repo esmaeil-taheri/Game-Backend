@@ -9,4 +9,5 @@ const (
 	ErrorMsgNameLength             = "name should be grater than 3"
 	ErrorMsgPasswordLength         = "password should be grater than 8"
 	ErrorMsgInvalidInput           = "invalid input"
+	ErrorMsgUserNotAllowed         = "user not allowed"
 )
