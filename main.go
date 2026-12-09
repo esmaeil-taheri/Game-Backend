@@ -10,6 +10,7 @@ import (
 	"gameauth_v2/repository/mysql/mysqlaccesscontrol"
 	"gameauth_v2/repository/mysql/mysqluser"
 	"gameauth_v2/repository/redis/redismatching"
+	"gameauth_v2/scheduler"
 	"gameauth_v2/service/authorizationservice"
 	"gameauth_v2/service/authservice"
 	"gameauth_v2/service/backofficeuserservice"
@@ -17,6 +18,9 @@ import (
 	"gameauth_v2/service/userservice"
 	"gameauth_v2/validator/matchingvalidator"
 	"gameauth_v2/validator/uservalidator"
+	"os"
+	"os/signal"
+	"time"
 )
 
 const (
@@ -36,10 +40,32 @@ func main() {
 	// TODO - add struct and add these returned items as struct field
 	authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV := setupServices(cfg)
 
-	server := httpserver.New(cfg, authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV)
+	// Way 2 notify
+	done := make(chan bool)
+	go func() {
+		sch := scheduler.New()
+		sch.Start(done)
+	}()
 
-	fmt.Println("start echo server")
-	server.Serve()
+	go func() {
+		server := httpserver.New(cfg, authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV)
+		server.Serve()
+	}()
+
+	// Way 2
+	// but the scheduler never notify
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, os.Interrupt)
+	<- quit
+
+	fmt.Println("signal: interrupt, shutting down gracefully...")
+	done <- true
+	time.Sleep(5 * time.Second)
+
+	// Way 1
+	// done := make(chan bool)
+	// <- done
+
 }
 
 func setupServices(cfg config.Config) (
