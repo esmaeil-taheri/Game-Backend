@@ -1,4 +1,17 @@
 services:
+
+  redis:
+    image: redis:6.2
+    container_name: gameapp-redis
+    restart: always
+    ports:
+      - '6380:6379'
+    command: redis-server --loglevel warning --protected-mode no
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+    volumes:
+      - redis_data:/data
+
   mysql:
     image: mysql:8.0
     container_name: gameauth_v2-mysql
@@ -12,7 +25,7 @@ services:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
     ports:
-      - "3306:3306"
+      - "3308:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -22,3 +35,4 @@ services:
 
 volumes:
   mysql_data:
+  redis_data:
