@@ -5,8 +5,9 @@ import (
 	"fmt"
 	"gameauth_v2/entity"
 	"gameauth_v2/pkg/richerror"
+	"gameauth_v2/pkg/timestamp"
+
 	"github.com/redis/go-redis/v9"
-	"time"
 )
 
 // TODO - add to config in usecase layer...
@@ -18,7 +19,7 @@ func (d DB) AddToWaitingList(userID uint, category entity.Category) error {
 	_, err := d.adapter.Client().
 		ZAdd(context.Background(),
 			fmt.Sprintf("%s:%s", WaitingListPrefix, category),
-			redis.Z{Score: float64(time.Now().UnixMicro()),
+			redis.Z{Score: float64(timestamp.Now()),
 				Member: fmt.Sprintf("%d", userID),
 			}).Result()
 	if err != nil {

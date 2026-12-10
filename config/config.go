@@ -3,8 +3,10 @@ package config
 import (
 	"gameauth_v2/adapter/redis"
 	"gameauth_v2/repository/mysql"
+	"gameauth_v2/scheduler"
 	"gameauth_v2/service/authservice"
 	"gameauth_v2/service/matchingservice"
+	"gameauth_v2/service/presenceservice"
 	"time"
 )
 
@@ -23,5 +25,6 @@ type Config struct {
 	Mysql           mysql.Config           `koanf:"mysql"`
 	MatchingService matchingservice.Config `koanf:"matching_service"`
 	Redis           redis.Config           `koanf:"redis"`
-	
+	PresenceService presenceservice.Config `koanf:"presence_service"`
+	Scheduler       scheduler.Config       `koanf:"scheduler"`
 }

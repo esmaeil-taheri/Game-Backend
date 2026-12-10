@@ -10,6 +10,7 @@ import (
 	"gameauth_v2/service/authservice"
 	"gameauth_v2/service/backofficeuserservice"
 	"gameauth_v2/service/matchingservice"
+	"gameauth_v2/service/presenceservice"
 	"gameauth_v2/service/userservice"
 	"gameauth_v2/validator/matchingvalidator"
 	"gameauth_v2/validator/uservalidator"
@@ -30,13 +31,14 @@ func New(config config.Config, authSvc authservice.Service, userSvc userservice.
 	userValidator uservalidator.Validator,
 	backofficeUserSvc backofficeuserservice.Service, authorizationSvc authorizationservice.Service,
 	matchingSvc matchingservice.Service,
-	matchingValidator matchingvalidator.Validator) Server {
+	matchingValidator matchingvalidator.Validator,
+	presenceSvc presenceservice.Service) Server {
 	return Server{
 		Router:                echo.New(),
 		config:                config,
-		userHandler:           userhandler.New(config.Auth, authSvc, userSvc, userValidator),
+		userHandler:           userhandler.New(config.Auth, authSvc, userSvc, userValidator, presenceSvc),
 		backofficeUserHandler: backofficeuserhandler.New(config.Auth, authSvc, backofficeUserSvc, authorizationSvc),
-		matchingHandler:       matchinghandler.New(config.Auth, authSvc, matchingSvc, matchingValidator),
+		matchingHandler:       matchinghandler.New(config.Auth, authSvc, matchingSvc, matchingValidator, presenceSvc),
 	}
 }
 

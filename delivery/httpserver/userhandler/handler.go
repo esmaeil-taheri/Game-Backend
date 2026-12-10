@@ -2,6 +2,7 @@ package userhandler
 
 import (
 	"gameauth_v2/service/authservice"
+	"gameauth_v2/service/presenceservice"
 	"gameauth_v2/service/userservice"
 	"gameauth_v2/validator/uservalidator"
 )
@@ -11,15 +12,17 @@ type Handler struct {
 	authSvc       authservice.Service
 	userSvc       userservice.Service
 	userValidator uservalidator.Validator
+	presenceSvc presenceservice.Service
 }
 
 func New(authConfig authservice.Config, authSvc authservice.Service,
 	userSvc userservice.Service,
-	userValidator uservalidator.Validator) Handler {
+	userValidator uservalidator.Validator, presenceSvc presenceservice.Service) Handler {
 	return Handler{
 		authConfig:    authConfig,
 		authSvc:       authSvc,
 		userSvc:       userSvc,
 		userValidator: userValidator,
+		presenceSvc: presenceSvc,
 	}
 }

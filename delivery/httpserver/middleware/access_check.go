@@ -1,7 +1,6 @@
 package middleware
 
 import (
-	"fmt"
 	"gameauth_v2/entity"
 	"gameauth_v2/pkg/claim"
 	"gameauth_v2/pkg/errmsg"
@@ -19,14 +18,12 @@ func AccessCheck(service authorizationservice.Service,
 			isAllowed, err := service.CheckAccess(claims.UserID, claims.Role, permissions...)
 			if err != nil {
 				// TODO - log unexpected error
-				fmt.Println("access control err", isAllowed, err)
 				return c.JSON(http.StatusInternalServerError, echo.Map{
 					"message": errmsg.ErrorMsgSomeThingWentWrong,
 				})
 			}
 
 			if !isAllowed {
-				fmt.Println("access control !isAllowed", isAllowed, err)
 				return c.JSON(http.StatusForbidden, echo.Map{
 					"message": errmsg.ErrorMsgUserNotAllowed,
 				})

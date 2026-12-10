@@ -6,16 +6,19 @@ import (
 	"gameauth_v2/adapter/redis"
 	"gameauth_v2/config"
 	"gameauth_v2/delivery/httpserver"
+
 	// "gameauth_v2/repository/migrator"
 	"gameauth_v2/repository/mysql"
 	"gameauth_v2/repository/mysql/mysqlaccesscontrol"
 	"gameauth_v2/repository/mysql/mysqluser"
 	"gameauth_v2/repository/redis/redismatching"
+	"gameauth_v2/repository/redis/redispresence"
 	"gameauth_v2/scheduler"
 	"gameauth_v2/service/authorizationservice"
 	"gameauth_v2/service/authservice"
 	"gameauth_v2/service/backofficeuserservice"
 	"gameauth_v2/service/matchingservice"
+	"gameauth_v2/service/presenceservice"
 	"gameauth_v2/service/userservice"
 	"gameauth_v2/validator/matchingvalidator"
 	"gameauth_v2/validator/uservalidator"
@@ -39,9 +42,10 @@ func main() {
 	// mgr.Up()
 
 	// TODO - add struct and add these returned items as struct field
-	authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV := setupServices(cfg)
+	authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV, presenceSvc := setupServices(cfg)
 
-	server := httpserver.New(cfg, authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV)
+	server := httpserver.New(
+		cfg, authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV, presenceSvc)
 	go func() {
 		server.Serve()
 	}()
@@ -49,7 +53,7 @@ func main() {
 	done := make(chan bool)
 	var wg sync.WaitGroup
 	go func() {
-		sch := scheduler.New(matchingSvc)
+		sch := scheduler.New(cfg.Scheduler, matchingSvc)
 
 		wg.Add(1)
 		sch.Start(done, &wg)
@@ -81,6 +85,7 @@ func setupServices(cfg config.Config) (
 	authservice.Service, userservice.Service, uservalidator.Validator,
 	backofficeuserservice.Service, authorizationservice.Service,
 	matchingservice.Service, matchingvalidator.Validator,
+	presenceservice.Service,
 ) {
 	authSvc := authservice.New(cfg.Auth)
 
@@ -102,5 +107,9 @@ func setupServices(cfg config.Config) (
 	matchingRepo := redismatching.New(redisAdapter)
 	matchingSvc := matchingservice.New(cfg.MatchingService, matchingRepo)
 
-	return authSvc, userSvc, uV, backofficeUserSvc, authorizationSvc, matchingSvc, matchingV
+
+	presenceRepo := redispresence.New(redisAdapter)
+	presenceSvc := presenceservice.New(cfg.PresenceService, presenceRepo)
+
+	return authSvc, userSvc, uV, backofficeUserSvc, authorizationSvc, matchingSvc, matchingV, presenceSvc
 }
