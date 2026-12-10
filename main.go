@@ -6,7 +6,7 @@ import (
 	"gameauth_v2/adapter/redis"
 	"gameauth_v2/config"
 	"gameauth_v2/delivery/httpserver"
-	"gameauth_v2/repository/migrator"
+	// "gameauth_v2/repository/migrator"
 	"gameauth_v2/repository/mysql"
 	"gameauth_v2/repository/mysql/mysqlaccesscontrol"
 	"gameauth_v2/repository/mysql/mysqluser"
@@ -21,8 +21,8 @@ import (
 	"gameauth_v2/validator/uservalidator"
 	"os"
 	"os/signal"
+	"sync"
 	"time"
-
 )
 
 const (
@@ -35,8 +35,8 @@ func main() {
 	fmt.Printf("cfg: %+v\n", cfg)
 
 	// TODO - add command for migrations
-	mgr := migrator.New(cfg.Mysql)
-	mgr.Up()
+	// mgr := migrator.New(cfg.Mysql)
+	// mgr.Up()
 
 	// TODO - add struct and add these returned items as struct field
 	authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV := setupServices(cfg)
@@ -47,10 +47,12 @@ func main() {
 	}()
 
 	done := make(chan bool)
-
+	var wg sync.WaitGroup
 	go func() {
-		sch := scheduler.New()
-		sch.Start(done)
+		sch := scheduler.New(matchingSvc)
+
+		wg.Add(1)
+		sch.Start(done, &wg)
 	}()
 
 	quit := make(chan os.Signal, 1)
@@ -71,6 +73,8 @@ func main() {
 
 	// TODO - the context doesn't wait for scheduler to finish its job..
 	<-ctxWithTimeout.Done()
+
+	wg.Wait()
 }
 
 func setupServices(cfg config.Config) (

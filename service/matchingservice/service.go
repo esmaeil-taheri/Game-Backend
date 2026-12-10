@@ -1,6 +1,7 @@
 package matchingservice
 
 import (
+	"fmt"
 	"gameauth_v2/entity"
 	"gameauth_v2/param"
 	"gameauth_v2/pkg/richerror"
@@ -36,4 +37,9 @@ func (s Service) AddToWaitingList(req param.AddToWaitingListRequest) (
 	}
 
 	return param.AddToWaitingListResponse{Timeout: s.config.WaitingTimeout}, nil
+}
+
+func (s Service) MatchWaitedUsers(req param.MatchWaitedUsersRequest) (param.MatchWaitedUsersResponse, error) {
+	fmt.Println("MatchingWaitedUsers", time.Now())
+	return param.MatchWaitedUsersResponse{}, nil
 }
