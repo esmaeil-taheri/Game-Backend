@@ -1,13 +1,14 @@
 package userservice
 
 import (
+	"context"
 	"gameauth_v2/entity"
 )
 
 type Repository interface {
 	Register(entity.User) (entity.User, error)
 	GetUserByPhoneNumber(phoneNumber string) (entity.User, error)
-	GetUserByID(userID uint) (entity.User, error)
+	GetUserByID(ctx context.Context, userID uint) (entity.User, error)
 }
 
 type AuthGenerator interface {

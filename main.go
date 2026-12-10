@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"gameauth_v2/adapter/redis"
 	"gameauth_v2/config"
@@ -21,6 +22,7 @@ import (
 	"os"
 	"os/signal"
 	"time"
+
 )
 
 const (
@@ -29,7 +31,6 @@ const (
 
 func main() {
 	// TODO - read config path from command line
-
 	cfg := config.Load("config.yml")
 	fmt.Printf("cfg: %+v\n", cfg)
 
@@ -40,38 +41,43 @@ func main() {
 	// TODO - add struct and add these returned items as struct field
 	authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV := setupServices(cfg)
 
-	// Way 2 notify
+	server := httpserver.New(cfg, authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV)
+	go func() {
+		server.Serve()
+	}()
+
 	done := make(chan bool)
+
 	go func() {
 		sch := scheduler.New()
 		sch.Start(done)
 	}()
 
-	go func() {
-		server := httpserver.New(cfg, authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV)
-		server.Serve()
-	}()
-
-	// Way 2
-	// but the scheduler never notify
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, os.Interrupt)
-	<- quit
+	<-quit
 
-	fmt.Println("signal: interrupt, shutting down gracefully...")
+	ctx := context.Background()
+	ctxWithTimeout, cancel := context.WithTimeout(ctx, cfg.Application.GracefulShutdownTimeout)
+	defer cancel()
+
+	if err := server.Router.Shutdown(ctxWithTimeout); err != nil {
+		fmt.Println("http server shutdown error", err)
+	}
+
+	fmt.Println("received interrupt signal, shutting down gracefully..")
 	done <- true
-	time.Sleep(5 * time.Second)
+	time.Sleep(cfg.Application.GracefulShutdownTimeout)
 
-	// Way 1
-	// done := make(chan bool)
-	// <- done
-
+	// TODO - the context doesn't wait for scheduler to finish its job..
+	<-ctxWithTimeout.Done()
 }
 
 func setupServices(cfg config.Config) (
 	authservice.Service, userservice.Service, uservalidator.Validator,
 	backofficeuserservice.Service, authorizationservice.Service,
-	matchingservice.Service, matchingvalidator.Validator,) {
+	matchingservice.Service, matchingvalidator.Validator,
+) {
 	authSvc := authservice.New(cfg.Auth)
 
 	MysqlRepo := mysql.New(cfg.Mysql)
