@@ -40,5 +40,11 @@ func (s Service) Upsert(ctx context.Context, req param.UpsertPresenceRequest) (p
 }
 
 func (s Service) GetPresence(ctx context.Context, request param.GetPresenceRequest) (param.GetPresenceResponse, error) {
-	return param.GetPresenceResponse{}, nil
+	fmt.Println("req", request)
+
+	
+	return param.GetPresenceResponse{Items: []param.GetPresenceItem{
+		{UserID: 1, Timestamp: 12452151},
+		{UserID: 1, Timestamp: 12452158},
+	}}, nil
 }
