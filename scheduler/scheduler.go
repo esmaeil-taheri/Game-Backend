@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"gameauth_v2/param"
 	"gameauth_v2/service/matchingservice"
+	"log"
 	"sync"
 	"time"
 
@@ -46,6 +47,7 @@ func (s Scheduler) Start(done <- chan bool, wg *sync.WaitGroup) {
 }
 
 func (s Scheduler) MatchWaitedUsers() {
+	log.Println("MatchWaitedUsers started")
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
 

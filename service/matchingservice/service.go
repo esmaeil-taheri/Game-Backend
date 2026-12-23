@@ -10,7 +10,8 @@ import (
 	"sync"
 	"time"
 
-	funk  "github.com/thoas/go-funk"
+	"github.com/labstack/gommon/log"
+	funk "github.com/thoas/go-funk"
 )
 
 type Repo interface {
@@ -73,18 +74,24 @@ func (s Service) match(ctx context.Context, category entity.Category, wg *sync.W
 	if err != nil {
 		// TODO - log error
 		// TODO - update metrics
+		log.Errorf("GetWitingListByCategory, err: %v\n", err)
 		return
 	}
 
-	userIDs := make([]uint, len(list))
+	userIDs := make([]uint, 0)
 	for _, l := range list {
 		userIDs = append(userIDs, l.UserID)
+	}
+
+	if len(userIDs) < 2 {
+		return
 	}
 
 	presenceList, err := s.presenceClient.GetPresence(ctx, param.GetPresenceRequest{UserIDs: userIDs})
 	if err != nil {
 		// TODO - log error
 		// TODO - update metrics
+		log.Errorf("presenceClient.GetPresence, err: %v\n", err)
 		return
 	}
 
