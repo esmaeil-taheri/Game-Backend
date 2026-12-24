@@ -5,18 +5,24 @@ import (
 	"fmt"
 	"gameauth_v2/entity"
 	"gameauth_v2/param"
+	"gameauth_v2/pkg/protobufencoder"
 	"gameauth_v2/pkg/richerror"
 	"gameauth_v2/pkg/timestamp"
 	"sync"
 	"time"
 
 	"github.com/labstack/gommon/log"
-	funk "github.com/thoas/go-funk"
 )
 
+type Publisher interface {
+	Publish(event entity.Event, payload string)
+}
+
+// TODO - add ctx to ~all repo and use-case methods if needed
 type Repo interface {
 	AddToWaitingList(userID uint, category entity.Category) error
 	GetWaitingListByCategory(ctx context.Context, category entity.Category) ([]entity.WaitingMember, error)
+	RemoveUsersFromWaitingList(category entity.Category, userIDs []uint)
 }
 
 type PresenceClient interface {
@@ -28,13 +34,14 @@ type Config struct {
 }
 
 type Service struct {
-	config Config
-	repo   Repo
+	config         Config
+	repo           Repo
 	presenceClient PresenceClient
+	pub            Publisher
 }
 
-func New(config Config, repo Repo, presenceClient PresenceClient) Service {
-	return Service{config: config, repo: repo, presenceClient: presenceClient}
+func New(config Config, repo Repo, presenceClient PresenceClient, pub Publisher) Service {
+	return Service{config: config, repo: repo, presenceClient: presenceClient, pub: pub}
 }
 
 func (s Service) AddToWaitingList(req param.AddToWaitingListRequest) (
@@ -74,7 +81,7 @@ func (s Service) match(ctx context.Context, category entity.Category, wg *sync.W
 	if err != nil {
 		// TODO - log error
 		// TODO - update metrics
-		log.Errorf("GetWitingListByCategory, err: %v\n", err)
+		log.Errorf("GetWaitingListByCategory, err: %v\n", err)
 		return
 	}
 
@@ -91,7 +98,7 @@ func (s Service) match(ctx context.Context, category entity.Category, wg *sync.W
 	if err != nil {
 		// TODO - log error
 		// TODO - update metrics
-		log.Errorf("presenceClient.GetPresence, err: %v\n", err)
+		log.Errorf("GetWaitingListByCategory presenceClient.GetPresence, err: %v\n", err)
 		return
 	}
 
@@ -100,30 +107,48 @@ func (s Service) match(ctx context.Context, category entity.Category, wg *sync.W
 		presenceUserIDs = append(presenceUserIDs, l.UserID)
 	}
 
-	// TODO - merge presenceList with list based on userID
-	// also consider the presence timestamp of each user
-	// and remove users from waiting list if the user's timestamp is older than time.Now(-20 seconds)
-	//if t < timestamp.Add(-20*time.Second) {
-	//	// remove from list
-	//}
+	var toBeRemovedUsers = make([]uint, 0)
 
 	var finalList = make([]entity.WaitingMember, 0)
 	for _, l := range list {
-		if funk.ContainsUInt(presenceUserIDs, l.UserID) && l.Timestamp < timestamp.Add(-20*time.Second) {
+		lastOnlineTimestamp, ok := getPresenceItem(presenceList, l.UserID)
+		// TODO - add 20 & 300 to config
+		if ok && lastOnlineTimestamp > timestamp.Add(-20*time.Second) &&
+			l.Timestamp > timestamp.Add(-300*time.Second) {
 			finalList = append(finalList, l)
 		} else {
 			// remove from waiting list
+			toBeRemovedUsers = append(toBeRemovedUsers, l.UserID)
 		}
 	}
 
-	for i := 0; i < len(finalList)-1; i = i + 2 {
+	go s.repo.RemoveUsersFromWaitingList(category, toBeRemovedUsers)
 
+	matchedUsersToBeRemoved := make([]uint, 0)
+	for i := 0; i < len(finalList)-1; i = i + 2 {
 		mu := entity.MatchedUsers{
 			Category: category,
-			UserIDs:   []uint{finalList[i].UserID, finalList[i+1].UserID},
+			UserIDs:  []uint{finalList[i].UserID, finalList[i+1].UserID},
 		}
 		fmt.Println("mu", mu)
+
+		go s.pub.Publish(entity.MatchingUsersMatchedEvent,
+			protobufencoder.EncodeEvent(entity.MatchingUsersMatchedEvent, mu))
 		// publish a new event for mu
+
 		// remove mu users from waiting list
+		matchedUsersToBeRemoved = append(matchedUsersToBeRemoved, mu.UserIDs...)
 	}
+
+	go s.repo.RemoveUsersFromWaitingList(category, matchedUsersToBeRemoved)
+}
+
+func getPresenceItem(presenceList param.GetPresenceResponse, userID uint) (int64, bool) {
+	for _, item := range presenceList.Items {
+		if item.UserID == userID {
+			return item.Timestamp, true
+		}
+	}
+
+	return 0, false
 }

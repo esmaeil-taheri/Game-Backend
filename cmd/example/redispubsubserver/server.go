@@ -2,14 +2,11 @@ package main
 
 import (
 	"context"
-	"encoding/base64"
 	"fmt"
 	"gameauth_v2/adapter/redis"
 	"gameauth_v2/config"
-	"gameauth_v2/contract/golang/matching"
 	"gameauth_v2/entity"
-	"gameauth_v2/pkg/slice"
-	"google.golang.org/protobuf/proto"
+	"gameauth_v2/pkg/protobufencoder"
 )
 
 func main() {
@@ -17,26 +14,16 @@ func main() {
 
 	redisAdapter := redis.New(cfg.Redis)
 
-	topic := "matching.users_matched"
+	topic := entity.MatchingUsersMatchedEvent
 
 	mu := entity.MatchedUsers{
 		Category: entity.FootballCategory,
 		UserIDs:  []uint{1, 4},
 	}
 
-	pbMu := matching.MatchedUsers{
-		Category: string(mu.Category),
-		UserIds:  slice.MapFromUintToUint64(mu.UserIDs),
-	}
+	payload := protobufencoder.EncodeEvent(topic, mu)
 
-	payload, err := proto.Marshal(&pbMu)
-	if err != nil {
-		panic(err)
-	}
-
-	payloadStr := base64.StdEncoding.EncodeToString(payload)
-
-	if err := redisAdapter.Client().Publish(context.Background(), topic, payloadStr).Err(); err != nil {
+	if err := redisAdapter.Client().Publish(context.Background(), string(topic), payload).Err(); err != nil {
 		panic(fmt.Sprintf("publish err: %v", err))
 	}
 }

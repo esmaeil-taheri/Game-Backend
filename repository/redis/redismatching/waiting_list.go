@@ -7,6 +7,7 @@ import (
 	"gameauth_v2/pkg/richerror"
 	"gameauth_v2/pkg/timestamp"
 
+	"github.com/labstack/gommon/log"
 	"github.com/redis/go-redis/v9"
 
 	"strconv"
@@ -66,4 +67,24 @@ func (d DB) GetWaitingListByCategory(ctx context.Context, category entity.Catego
 
 func getCategoryKey(category entity.Category) string {
 	return fmt.Sprintf("%s:%s", WaitingListPrefix, category)
+}
+
+func (d DB) RemoveUsersFromWaitingList(category entity.Category, userIDs []uint) {
+	// TODO - add 5 to config
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+
+	members := make([]any, 0)
+	for _, u := range userIDs {
+		members = append(members, strconv.Itoa(int(u)))
+	}
+
+	numberOfRemovedMembers, err := d.adapter.Client().ZRem(ctx, getCategoryKey(category), members...).Result()
+	if err != nil {
+		log.Errorf("remove from waiting list: %v\n", err)
+		// TODO - update metrics
+	}
+
+	log.Printf("%d items removed from %s", numberOfRemovedMembers, getCategoryKey(category))
+	// TODO - update metrics
 }

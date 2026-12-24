@@ -17,7 +17,6 @@ require (
 	github.com/labstack/gommon v0.5.0
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/rubenv/sql-migrate v1.8.1
-	github.com/thoas/go-funk v0.9.3
 	golang.org/x/crypto v0.57.0
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
