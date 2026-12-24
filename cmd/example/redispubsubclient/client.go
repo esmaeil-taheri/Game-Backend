@@ -49,11 +49,7 @@ func processUsersMatchedEvent(topic string, data string) {
 	// 	UserIDs:  slice.MapFromUint64ToUint(pbMu.UserIds),
 	// }
 
-	payload := protobufencoder.DecodeEvent(entity.Event(topic), data)
-	mu, ok := payload.(entity.MatchedUsers)
-	if !ok {
-		panic(ok)
-	}
+	mu := protobufencoder.DecodeMatchingUsersMatchedEvent(data)
 
 	fmt.Println("Received message from " + topic + " topic.")
 	fmt.Printf("matched users %+v\n", mu)
