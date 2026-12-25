@@ -48,7 +48,7 @@ func (r RichError) WithMeta(meta map[string]interface{}) RichError {
 }
 
 func (r RichError) Error() string {
-	if r.message == "" {
+	if r.message == "" && r.wrapperError != nil {
 		return r.wrapperError.Error()
 	}
 	return r.message
@@ -73,10 +73,13 @@ func (r RichError) Message() string {
 	}
 
 	re, ok := r.wrapperError.(RichError)
-	if !ok {
-		return r.wrapperError.Error()
+	if ok {
+		return re.Message()
 	}
 
-	return re.Message()
+	if r.wrapperError != nil {
+		return r.wrapperError.Error()
+	}
+	return ""
 
 }
