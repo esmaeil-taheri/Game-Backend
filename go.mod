@@ -21,6 +21,7 @@ require (
 	golang.org/x/crypto v0.57.0
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
+	gopkg.in/natefinch/lumberjack.v2 v2.2.1
 )
 
 require (
