@@ -2,10 +2,15 @@ package main
 
 import (
 	"fmt"
+	presenceClient "gameauth_v2/adapter/presence"
+	"gameauth_v2/adapter/redis"
 	"gameauth_v2/config"
+	"gameauth_v2/repository/redis/redismatching"
 	"gameauth_v2/scheduler"
+	"gameauth_v2/service/matchingservice"
 	"os"
 	"os/signal"
+	"sync"
 	"time"
 )
 
@@ -18,11 +23,16 @@ func main() {
 	cfg := config.Load("config.yml")
 	fmt.Printf("cfg: %+v\n", cfg)
 
+	matchingSvc := setupServices(cfg)
+
 	done := make(chan bool)
+	var wg sync.WaitGroup
 
 	go func() {
-		sch := scheduler.New()
-		sch.Start(done)
+		sch := scheduler.New(cfg.Scheduler, matchingSvc)
+
+		wg.Add(1)
+		sch.Start(done, &wg)
 	}()
 
 	quit := make(chan os.Signal, 1)
@@ -32,4 +42,19 @@ func main() {
 	fmt.Println("received interrupt signal, shutting down gracefully..")
 	done <- true
 	time.Sleep(cfg.Application.GracefulShutdownTimeout)
+
+	wg.Wait()
+}
+
+func setupServices(cfg config.Config) matchingservice.Service {
+	redisAdapter := redis.New(cfg.Redis)
+
+	matchingRepo := redismatching.New(redisAdapter)
+
+	// TODO - add address to config
+	presenceAdapter := presenceClient.New(":8086")
+
+	matchingSvc := matchingservice.New(cfg.MatchingService, matchingRepo, presenceAdapter, redisAdapter)
+
+	return matchingSvc
 }
