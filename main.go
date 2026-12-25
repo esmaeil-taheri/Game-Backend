@@ -7,6 +7,7 @@ import (
 	"gameauth_v2/config"
 	"gameauth_v2/delivery/httpserver"
 	"gameauth_v2/logger"
+	"net/http"
 
 	// "gameauth_v2/repository/migrator"
 	presenceClient "gameauth_v2/adapter/presence"
@@ -31,6 +32,7 @@ import (
 	"time"
 
 	"go.uber.org/zap"
+	_ "net/http/pprof"
 )
 
 const (
@@ -38,9 +40,16 @@ const (
 )
 
 func main() {
+
+	go func() {
+		// TODO - add enabler config variable
+		// curl http://localhost:8099/debug/pprof/goroutine --output goroutine.o
+		//  go tool pprof -http=:8086 ./goroutine.o
+		http.ListenAndServe(":8099", nil)
+	}()
+
 	// TODO - read config path from command line
 	cfg := config.Load("config.yml")
-	fmt.Printf("cfg: %+v\n", cfg)
 
 	logger.Logger.Named("main").Info("config", zap.Any("config", cfg))
 
