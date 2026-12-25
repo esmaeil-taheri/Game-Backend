@@ -1,7 +1,7 @@
 package protobufmapper
 
 import (
-	"gameauth_v2/contract/golang/presence"
+	"gameauth_v2/contract/goproto/presence"
 	"gameauth_v2/param"
 )
 

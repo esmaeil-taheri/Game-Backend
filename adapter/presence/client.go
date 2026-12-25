@@ -2,7 +2,7 @@ package presence
 
 import (
 	"context"
-	"gameauth_v2/contract/golang/presence"
+	"gameauth_v2/contract/goproto/presence"
 	"gameauth_v2/param"
 	"gameauth_v2/pkg/protobufmapper"
 	"gameauth_v2/pkg/slice"
@@ -11,17 +11,30 @@ import (
 )
 
 type Client struct {
-	client presence.PresenceServiceClient
+	address string
 }
 
-func New(conn *grpc.ClientConn) Client {
+func New(address string) Client {
 	return Client{
-		client: presence.NewPresenceServiceClient(conn),
+		address: address,
 	}
 }
 
 func (c Client) GetPresence(ctx context.Context, request param.GetPresenceRequest) (param.GetPresenceResponse, error) {
-	res, err := c.client.GetPresence(ctx,
+	// TODO - use richerror on all adapter methods
+
+	// TODO - what's the best practice for reliable communication
+	// retry for connection time out?!
+	// TODO -  is it okay to create new connection for every method call?
+	conn, err := grpc.Dial(c.address, grpc.WithInsecure())
+	if err != nil {
+		return param.GetPresenceResponse{}, err
+	}
+	defer conn.Close()
+
+	client := presence.NewPresenceServiceClient(conn)
+
+	res, err := client.GetPresence(ctx,
 		&presence.GetPresenceRequest{
 			UserIds: slice.MapFromUintToUint64(request.UserIDs),
 		})

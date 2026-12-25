@@ -2,7 +2,7 @@ package protobufencoder
 
 import (
 	"encoding/base64"
-	"gameauth_v2/contract/golang/matching"
+	"gameauth_v2/contract/goproto/matching"
 	"gameauth_v2/entity"
 	"gameauth_v2/pkg/slice"
 	"google.golang.org/protobuf/proto"
