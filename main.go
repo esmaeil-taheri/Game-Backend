@@ -6,8 +6,11 @@ import (
 	"gameauth_v2/adapter/redis"
 	"gameauth_v2/config"
 	"gameauth_v2/delivery/httpserver"
+	"gameauth_v2/logger"
 
 	// "gameauth_v2/repository/migrator"
+	presenceClient "gameauth_v2/adapter/presence"
+	"gameauth_v2/repository/migrator"
 	"gameauth_v2/repository/mysql"
 	"gameauth_v2/repository/mysql/mysqlaccesscontrol"
 	"gameauth_v2/repository/mysql/mysqluser"
@@ -22,12 +25,12 @@ import (
 	"gameauth_v2/service/userservice"
 	"gameauth_v2/validator/matchingvalidator"
 	"gameauth_v2/validator/uservalidator"
-	presenceClient "gameauth_v2/adapter/presence"
 	"os"
 	"os/signal"
 	"sync"
 	"time"
 
+	"go.uber.org/zap"
 )
 
 const (
@@ -39,9 +42,11 @@ func main() {
 	cfg := config.Load("config.yml")
 	fmt.Printf("cfg: %+v\n", cfg)
 
+	logger.Logger.Named("main").Info("config", zap.Any("config", cfg))
+
 	// TODO - add command for migrations
-	// mgr := migrator.New(cfg.Mysql)
-	// mgr.Up()
+	mgr := migrator.New(cfg.Mysql)
+	mgr.Up()
 
 	// TODO - add struct and add these returned items as struct field
 	authSvc, userSvc, userValidator, backofficeSvc, authorizationSvc, matchingSvc, matchingV, presenceSvc := setupServices(cfg)
@@ -70,6 +75,7 @@ func main() {
 	defer cancel()
 
 	if err := server.Router.Shutdown(ctxWithTimeout); err != nil {
+		// TODO - replace all fmt.Print.. and std log calls with logger.Logger
 		fmt.Println("http server shutdown error", err)
 	}
 
