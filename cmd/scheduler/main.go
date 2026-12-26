@@ -2,12 +2,12 @@ package main
 
 import (
 	"fmt"
-	presenceClient "gameauth_v2/adapter/presence"
-	"gameauth_v2/adapter/redis"
-	"gameauth_v2/config"
-	"gameauth_v2/repository/redis/redismatching"
-	"gameauth_v2/scheduler"
-	"gameauth_v2/service/matchingservice"
+	presenceClient "game-backend/adapter/presence"
+	"game-backend/adapter/redis"
+	"game-backend/config"
+	"game-backend/repository/redis/redismatching"
+	"game-backend/scheduler"
+	"game-backend/service/matchingservice"
 	"os"
 	"os/signal"
 	"sync"

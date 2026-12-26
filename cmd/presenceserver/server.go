@@ -1,11 +1,11 @@
 package main
 
 import (
-	"gameauth_v2/adapter/redis"
-	"gameauth_v2/config"
-	"gameauth_v2/delivery/grpcserver/presenceserver"
-	"gameauth_v2/repository/redis/redispresence"
-	"gameauth_v2/service/presenceservice"
+	"game-backend/adapter/redis"
+	"game-backend/config"
+	"game-backend/delivery/grpcserver/presenceserver"
+	"game-backend/repository/redis/redispresence"
+	"game-backend/service/presenceservice"
 )
 
 func main() {

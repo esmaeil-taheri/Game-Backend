@@ -3,9 +3,9 @@ package redismatching
 import (
 	"context"
 	"fmt"
-	"gameauth_v2/entity"
-	"gameauth_v2/pkg/richerror"
-	"gameauth_v2/pkg/timestamp"
+	"game-backend/entity"
+	"game-backend/pkg/richerror"
+	"game-backend/pkg/timestamp"
 
 	"github.com/labstack/gommon/log"
 	"github.com/redis/go-redis/v9"

@@ -3,11 +3,11 @@ package presenceserver
 import (
 	"context"
 	"fmt"
-	"gameauth_v2/contract/goproto/presence"
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/protobufmapper"
-	"gameauth_v2/pkg/slice"
-	"gameauth_v2/service/presenceservice"
+	"game-backend/contract/goproto/presence"
+	"game-backend/param"
+	"game-backend/pkg/protobufmapper"
+	"game-backend/pkg/slice"
+	"game-backend/service/presenceservice"
 	"log"
 	"net"
 

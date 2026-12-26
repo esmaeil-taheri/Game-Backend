@@ -22,12 +22,12 @@ func Load(configPath string) Config {
 	// Load YAML config and merge into the previously loaded config (because we can).
 	k.Load(file.Provider(configPath), yaml.Parser())
 
-	k.Load(env.Provider("gameauth_v2_", ".", func(s string) string {
+	k.Load(env.Provider("game_backend_", ".", func(s string) string {
 		str := strings.Replace(strings.ToLower(
-			strings.TrimPrefix(s, "gameauth_v2_")), "_", ".", -1)
+			strings.TrimPrefix(s, "game_backend_")), "_", ".", -1)
 
 		// TODO - this is just a workaround
-		// for multiword items such as "sign_key" that we should use like "gameauth_v2_AUTH_SIGN__KEY"
+		// for multiword items such as "sign_key" that we should use like "game_backend_AUTH_SIGN__KEY"
 		// find a better solution if needed..
 		return strings.Replace(str, "..", "_", -1)
 	}), nil)

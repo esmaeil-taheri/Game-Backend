@@ -174,7 +174,7 @@ const file_contract_protobuf_presence_presence_proto_rawDesc = "" +
 	"\auser_id\x18\x01 \x01(\x04R\x06userId\x12\x1c\n" +
 	"\ttimestamp\x18\x02 \x01(\x03R\ttimestamp2]\n" +
 	"\x0fPresenceService\x12J\n" +
-	"\vGetPresence\x12\x1c.presence.GetPresenceRequest\x1a\x1d.presence.GetPresenceResponseB'Z%gameauth_v2/contract/goproto/presenceb\x06proto3"
+	"\vGetPresence\x12\x1c.presence.GetPresenceRequest\x1a\x1d.presence.GetPresenceResponseB(Z&game-backend/contract/goproto/presenceb\x06proto3"
 
 var (
 	file_contract_protobuf_presence_presence_proto_rawDescOnce sync.Once

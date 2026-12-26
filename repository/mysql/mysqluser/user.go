@@ -4,10 +4,10 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"gameauth_v2/entity"
-	"gameauth_v2/pkg/errmsg"
-	"gameauth_v2/pkg/richerror"
-	"gameauth_v2/repository/mysql"
+	"game-backend/entity"
+	"game-backend/pkg/errmsg"
+	"game-backend/pkg/richerror"
+	"game-backend/repository/mysql"
 	"time"
 )
 

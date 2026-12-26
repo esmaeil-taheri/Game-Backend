@@ -1,6 +1,6 @@
 package backofficeuserservice
 
-import "gameauth_v2/entity"
+import "game-backend/entity"
 
 type Service struct{}
 

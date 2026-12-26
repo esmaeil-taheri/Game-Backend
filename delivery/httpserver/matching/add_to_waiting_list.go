@@ -1,9 +1,9 @@
 package matchinghandler
 
 import (
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/claim"
-	"gameauth_v2/pkg/httpmsg"
+	"game-backend/param"
+	"game-backend/pkg/claim"
+	"game-backend/pkg/httpmsg"
 	"github.com/labstack/echo/v4"
 	"net/http"
 )

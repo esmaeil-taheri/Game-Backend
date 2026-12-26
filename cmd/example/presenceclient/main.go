@@ -3,8 +3,8 @@ package main
 import (
 	"context"
 	"fmt"
-	presenceClient "gameauth_v2/adapter/presence"
-	"gameauth_v2/param"
+	presenceClient "game-backend/adapter/presence"
+	"game-backend/param"
 	"log"
 )
 

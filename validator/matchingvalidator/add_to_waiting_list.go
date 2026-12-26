@@ -2,10 +2,10 @@ package matchingvalidator
 
 import (
 	"fmt"
-	"gameauth_v2/entity"
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/errmsg"
-	"gameauth_v2/pkg/richerror"
+	"game-backend/entity"
+	"game-backend/param"
+	"game-backend/pkg/errmsg"
+	"game-backend/pkg/richerror"
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 )
 

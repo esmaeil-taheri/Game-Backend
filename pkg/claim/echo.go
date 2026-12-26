@@ -1,8 +1,8 @@
 package claim
 
 import (
-	"gameauth_v2/config"
-	"gameauth_v2/service/authservice"
+	"game-backend/config"
+	"game-backend/service/authservice"
 
 	"github.com/labstack/echo/v4"
 )

@@ -1,7 +1,7 @@
 package backofficeuserhandler
 
 import (
-	"gameauth_v2/pkg/httpmsg"
+	"game-backend/pkg/httpmsg"
 	"net/http"
 
 	"github.com/labstack/echo/v4"

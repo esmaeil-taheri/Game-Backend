@@ -3,8 +3,8 @@ package scheduler
 import (
 	"context"
 	"fmt"
-	"gameauth_v2/param"
-	"gameauth_v2/service/matchingservice"
+	"game-backend/param"
+	"game-backend/service/matchingservice"
 	"log"
 	"sync"
 	"time"

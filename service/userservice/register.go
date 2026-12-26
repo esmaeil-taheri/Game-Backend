@@ -2,9 +2,9 @@ package userservice
 
 import (
 	"fmt"
-	"gameauth_v2/entity"
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/security/password"
+	"game-backend/entity"
+	"game-backend/param"
+	"game-backend/pkg/security/password"
 )
 
 func (s Service) Register(req param.RegisterRequest) (param.RegisterResponse, error) {

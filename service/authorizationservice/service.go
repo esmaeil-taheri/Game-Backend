@@ -1,8 +1,8 @@
 package authorizationservice
 
 import (
-	"gameauth_v2/entity"
-	"gameauth_v2/pkg/richerror"
+	"game-backend/entity"
+	"game-backend/pkg/richerror"
 )
 
 type Repository interface {

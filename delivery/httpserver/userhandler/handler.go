@@ -1,10 +1,10 @@
 package userhandler
 
 import (
-	"gameauth_v2/service/authservice"
-	"gameauth_v2/service/presenceservice"
-	"gameauth_v2/service/userservice"
-	"gameauth_v2/validator/uservalidator"
+	"game-backend/service/authservice"
+	"game-backend/service/presenceservice"
+	"game-backend/service/userservice"
+	"game-backend/validator/uservalidator"
 )
 
 type Handler struct {

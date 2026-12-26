@@ -1,8 +1,8 @@
 package backofficeuserhandler
 
 import (
-	"gameauth_v2/delivery/httpserver/middleware"
-	"gameauth_v2/entity"
+	"game-backend/delivery/httpserver/middleware"
+	"game-backend/entity"
 
 	"github.com/labstack/echo/v4"
 )

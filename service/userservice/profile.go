@@ -2,8 +2,8 @@ package userservice
 
 import (
 	"context"
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/richerror"
+	"game-backend/param"
+	"game-backend/pkg/richerror"
 )
 
 func (s Service) Profile(ctx context.Context, req param.ProfileRequest) (param.ProfileResponse, error) {

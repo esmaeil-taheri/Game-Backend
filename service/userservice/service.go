@@ -2,7 +2,7 @@ package userservice
 
 import (
 	"context"
-	"gameauth_v2/entity"
+	"game-backend/entity"
 )
 
 type Repository interface {

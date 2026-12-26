@@ -2,9 +2,9 @@ package userservice
 
 import (
 	"fmt"
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/richerror"
-	"gameauth_v2/pkg/security/password"
+	"game-backend/param"
+	"game-backend/pkg/richerror"
+	"game-backend/pkg/security/password"
 )
 
 func (s Service) Login(req param.LoginRequest) (param.LoginResponse, error) {

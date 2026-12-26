@@ -1,6 +1,6 @@
 package redismatching
 
-import "gameauth_v2/adapter/redis"
+import "game-backend/adapter/redis"
 
 type DB struct {
 	adapter redis.Adapter

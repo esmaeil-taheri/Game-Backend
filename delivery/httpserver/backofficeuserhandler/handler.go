@@ -1,9 +1,9 @@
 package backofficeuserhandler
 
 import (
-	"gameauth_v2/service/authorizationservice"
-	"gameauth_v2/service/authservice"
-	"gameauth_v2/service/backofficeuserservice"
+	"game-backend/service/authorizationservice"
+	"game-backend/service/authservice"
+	"game-backend/service/backofficeuserservice"
 )
 
 type Handler struct {

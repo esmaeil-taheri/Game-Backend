@@ -1,7 +1,7 @@
 package matchinghandler
 
 import (
-	"gameauth_v2/delivery/httpserver/middleware"
+	"game-backend/delivery/httpserver/middleware"
 	"github.com/labstack/echo/v4"
 )
 

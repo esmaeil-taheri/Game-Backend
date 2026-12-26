@@ -1,7 +1,7 @@
 package param
 
 import (
-	"gameauth_v2/entity"
+	"game-backend/entity"
 	"time"
 )
 

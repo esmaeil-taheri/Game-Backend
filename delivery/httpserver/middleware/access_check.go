@@ -1,10 +1,10 @@
 package middleware
 
 import (
-	"gameauth_v2/entity"
-	"gameauth_v2/pkg/claim"
-	"gameauth_v2/pkg/errmsg"
-	"gameauth_v2/service/authorizationservice"
+	"game-backend/entity"
+	"game-backend/pkg/claim"
+	"game-backend/pkg/errmsg"
+	"game-backend/service/authorizationservice"
 	"net/http"
 
 	"github.com/labstack/echo/v4"

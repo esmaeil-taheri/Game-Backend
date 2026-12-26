@@ -1,10 +1,10 @@
 package matchinghandler
 
 import (
-	"gameauth_v2/service/authservice"
-	"gameauth_v2/service/matchingservice"
-	"gameauth_v2/service/presenceservice"
-	"gameauth_v2/validator/matchingvalidator"
+	"game-backend/service/authservice"
+	"game-backend/service/matchingservice"
+	"game-backend/service/presenceservice"
+	"game-backend/validator/matchingvalidator"
 )
 
 type Handler struct {

@@ -8,9 +8,9 @@ http_server:
 mysql:
   port: 3308
   host: localhost
-  db_name: gameauth_v2
-  username: gameauth_v2_user
-  password: gameauth_v2_pass
+  db_name: game_backend
+  username: game_backend_user
+  password: game_backend_pass
 
 redis:
   port: 6380

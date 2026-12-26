@@ -1,7 +1,7 @@
 package httpmsg
 
 import (
-	"gameauth_v2/pkg/richerror"
+	"game-backend/pkg/richerror"
 	"net/http"
 )
 

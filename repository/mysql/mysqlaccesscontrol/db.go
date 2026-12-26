@@ -1,6 +1,6 @@
 package mysqlaccesscontrol
 
-import "gameauth_v2/repository/mysql"
+import "game-backend/repository/mysql"
 
 type DB struct {
 	conn *mysql.MySQLDB

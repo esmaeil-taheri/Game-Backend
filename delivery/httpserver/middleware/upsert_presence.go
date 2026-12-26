@@ -2,11 +2,11 @@ package middleware
 
 import (
 	"fmt"
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/claim"
-	"gameauth_v2/pkg/errmsg"
-	"gameauth_v2/pkg/timestamp"
-	"gameauth_v2/service/presenceservice"
+	"game-backend/param"
+	"game-backend/pkg/claim"
+	"game-backend/pkg/errmsg"
+	"game-backend/pkg/timestamp"
+	"game-backend/service/presenceservice"
 	"github.com/labstack/echo/v4"
 	"net/http"
 )

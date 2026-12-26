@@ -1,8 +1,8 @@
 package middleware
 
 import (
-	cfg "gameauth_v2/config"
-	"gameauth_v2/service/authservice"
+	cfg "game-backend/config"
+	"game-backend/service/authservice"
 	mw "github.com/labstack/echo-jwt/v4"
 	"github.com/labstack/echo/v4"
 )

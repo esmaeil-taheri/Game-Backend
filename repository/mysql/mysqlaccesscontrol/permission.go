@@ -1,8 +1,8 @@
 package mysqlaccesscontrol
 
 import (
-	"gameauth_v2/entity"
-	"gameauth_v2/repository/mysql"
+	"game-backend/entity"
+	"game-backend/repository/mysql"
 	"time"
 )
 

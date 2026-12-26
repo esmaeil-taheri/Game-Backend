@@ -2,7 +2,7 @@ services:
 
   redis:
     image: redis:6.2
-    container_name: gameapp-redis
+    container_name: game-backend-redis
     restart: always
     ports:
       - '6380:6379'
@@ -14,13 +14,13 @@ services:
 
   mysql:
     image: mysql:8.0
-    container_name: gameauth_v2-mysql
+    container_name: game-backend-mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root123
-      MYSQL_DATABASE: gameauth_v2
-      MYSQL_USER: gameauth_v2_user
-      MYSQL_PASSWORD: gameauth_v2_pass
+      MYSQL_DATABASE: game_backend
+      MYSQL_USER: game_backend_user
+      MYSQL_PASSWORD: game_backend_pass
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci

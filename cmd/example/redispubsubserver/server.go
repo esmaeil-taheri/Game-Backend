@@ -3,10 +3,10 @@ package main
 import (
 	"context"
 	"fmt"
-	"gameauth_v2/adapter/redis"
-	"gameauth_v2/config"
-	"gameauth_v2/entity"
-	"gameauth_v2/pkg/protobufencoder"
+	"game-backend/adapter/redis"
+	"game-backend/config"
+	"game-backend/entity"
+	"game-backend/pkg/protobufencoder"
 )
 
 func main() {

@@ -1,7 +1,7 @@
 package authservice
 
 import (
-	"gameauth_v2/entity"
+	"game-backend/entity"
 	"strings"
 	"time"
 

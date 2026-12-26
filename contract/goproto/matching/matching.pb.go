@@ -80,7 +80,7 @@ const file_contract_protobuf_matching_matching_proto_rawDesc = "" +
 	")contract/protobuf/matching/matching.proto\x12\bmatching\"E\n" +
 	"\fMatchedUsers\x12\x1a\n" +
 	"\bcategory\x18\x01 \x01(\tR\bcategory\x12\x19\n" +
-	"\buser_ids\x18\x02 \x03(\x04R\auserIdsB'Z%gameauth_v2/contract/goproto/matchingb\x06proto3"
+	"\buser_ids\x18\x02 \x03(\x04R\auserIdsB(Z&game-backend/contract/goproto/matchingb\x06proto3"
 
 var (
 	file_contract_protobuf_matching_matching_proto_rawDescOnce sync.Once

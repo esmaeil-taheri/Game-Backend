@@ -3,8 +3,8 @@ package presenceservice
 import (
 	"context"
 	"fmt"
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/richerror"
+	"game-backend/param"
+	"game-backend/pkg/richerror"
 	"time"
 )
 

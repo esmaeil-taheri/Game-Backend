@@ -1,8 +1,8 @@
 package protobufmapper
 
 import (
-	"gameauth_v2/contract/goproto/presence"
-	"gameauth_v2/param"
+	"game-backend/contract/goproto/presence"
+	"game-backend/param"
 )
 
 func MapGetPresenceResponseToProtobuf(g param.GetPresenceResponse) *presence.GetPresenceResponse {

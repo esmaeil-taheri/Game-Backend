@@ -3,7 +3,7 @@ package migrator
 import (
 	"database/sql"
 	"fmt"
-	"gameauth_v2/repository/mysql"
+	"game-backend/repository/mysql"
 
 	migrate "github.com/rubenv/sql-migrate"
 )

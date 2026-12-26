@@ -1,6 +1,6 @@
 package uservalidator
 
-import "gameauth_v2/entity"
+import "game-backend/entity"
 
 const (
 	phoneNumberRegex = "^09[0-9]{9}$"

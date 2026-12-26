@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package presence;
-option go_package = "gameauth_v2/contract/goproto/presence";
+option go_package = "game-backend/contract/goproto/presence";
 
 message GetPresenceRequest {
   repeated uint64 user_ids  = 1;

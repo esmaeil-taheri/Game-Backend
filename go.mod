@@ -1,4 +1,4 @@
-module gameauth_v2
+module game-backend
 
 go 1.27.3
 

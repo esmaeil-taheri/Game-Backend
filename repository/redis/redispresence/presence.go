@@ -2,8 +2,8 @@ package redispresence
 
 import (
 	"context"
-	"gameauth_v2/pkg/richerror"
-	"gameauth_v2/pkg/timestamp"
+	"game-backend/pkg/richerror"
+	"game-backend/pkg/timestamp"
 	"time"
 )
 

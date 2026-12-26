@@ -1,12 +1,12 @@
 package config
 
 import (
-	"gameauth_v2/adapter/redis"
-	"gameauth_v2/repository/mysql"
-	"gameauth_v2/scheduler"
-	"gameauth_v2/service/authservice"
-	"gameauth_v2/service/matchingservice"
-	"gameauth_v2/service/presenceservice"
+	"game-backend/adapter/redis"
+	"game-backend/repository/mysql"
+	"game-backend/scheduler"
+	"game-backend/service/authservice"
+	"game-backend/service/matchingservice"
+	"game-backend/service/presenceservice"
 	"time"
 )
 

@@ -2,7 +2,7 @@ package redis
 
 import (
 	"context"
-	"gameauth_v2/entity"
+	"game-backend/entity"
 	"github.com/labstack/gommon/log"
 	"time"
 )

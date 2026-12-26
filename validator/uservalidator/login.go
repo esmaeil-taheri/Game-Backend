@@ -6,9 +6,9 @@ import (
 
 	validation "github.com/go-ozzo/ozzo-validation/v4"
 
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/errmsg"
-	"gameauth_v2/pkg/richerror"
+	"game-backend/param"
+	"game-backend/pkg/errmsg"
+	"game-backend/pkg/richerror"
 )
 
 func (v Validator) ValidateLoginRequest(req param.LoginRequest) (map[string]string, error) {

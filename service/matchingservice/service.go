@@ -3,12 +3,12 @@ package matchingservice
 import (
 	"context"
 	"fmt"
-	"gameauth_v2/entity"
-	"gameauth_v2/param"
-	"gameauth_v2/pkg/protobufencoder"
-	"gameauth_v2/contract/broker"
-	"gameauth_v2/pkg/richerror"
-	"gameauth_v2/pkg/timestamp"
+	"game-backend/entity"
+	"game-backend/param"
+	"game-backend/pkg/protobufencoder"
+	"game-backend/contract/broker"
+	"game-backend/pkg/richerror"
+	"game-backend/pkg/timestamp"
 	"sync"
 	"time"
 
